@@ -2,12 +2,9 @@
 
 ## M1: crawler
 - Responsable: Francisco Morales. Revisor: Kevin Gómez.
-- Issue: #1 · PR: #___ · Commit integrado: ___
+- Issue: #2 · PR: #1 · Commit integrado: ___
 - Uso de IA: Claude generó una primera versión del código y las pruebas en base a las especificaciones.
 - Prompt principal: "Actúa como desarrollador Python senior en un flujo Spec-Driven Development y GitHub Flow. Empieza a codificar el Módulo 1 (Crawler) siguiendo el notebook, la especificación y el Issue adjuntados.".
-- Sugerencias aceptadas o rechazadas: Fue aceptado usar version python 3.10 debido a compatibilidad de librerias. Y tambien se acepto usar un delay de 1 seg, timeout de 1o seg y maximo 2 reintentos en el crawler.
-- Errores detectados: ___
-- Evidencia de verificación (pytest, ejecución real, inspección del HTML): ___
-
-
-- Revisión (Kevin Gómez): pytest 19 aprobadas; 5 pruebas añadidas; verificado urls.csv; observaciones en el PR. IA: Claude ayudó a revisar y generó las pruebas del revisor.
+- Sugerencias aceptadas o rechazadas: Se aceptó un delay de 1 s, timeout de 10 s y máximo 2 reintentos. Se desarrolló con Python 3.10; GitHub Actions usa 3.12 y la revisión se ejecutó con 3.13 - 3.10.
+- Errores detectados: versión de Python y número de Issue inconsistentes en la documentación.
+- Evidencia de verificación (pytest, ejecución real, inspección del HTML): pytest 19 aprobadas; 5 pruebas añadidas; verificado urls.csv; observaciones en el PR. IA: Claude ayudó a revisar y generó las pruebas del revisor.
