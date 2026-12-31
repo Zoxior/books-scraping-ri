@@ -8,3 +8,6 @@
 - Sugerencias aceptadas o rechazadas: Fue aceptado usar version python 3.10 debido a compatibilidad de librerias. Y tambien se acepto usar un delay de 1 seg, timeout de 1o seg y maximo 2 reintentos en el crawler.
 - Errores detectados: ___
 - Evidencia de verificación (pytest, ejecución real, inspección del HTML): ___
+
+
+- Revisión (Kevin Gómez): pytest 19 aprobadas; 5 pruebas añadidas; verificado urls.csv; observaciones en el PR. IA: Claude ayudó a revisar y generó las pruebas del revisor.
