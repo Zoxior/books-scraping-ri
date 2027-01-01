@@ -1,9 +1,9 @@
 # Especificación M2: Descarga de fichas (downloader)
 
 **Estado:** borrador, por acordar entre A y B
-**Responsable:** Integrante B
-**Revisor:** Integrante A
-**Issue:** #___
+**Responsable:** Integrante B (Kevin Gómez)
+**Revisor:** Integrante A (Francisco Morales)
+**Issue:** #3
 
 ## 1. Propósito
 Descargar las fichas individuales listadas en `urls.csv`, guardar su HTML original y registrar cada resultado. No descubre URLs (M1) ni extrae atributos (M3).
