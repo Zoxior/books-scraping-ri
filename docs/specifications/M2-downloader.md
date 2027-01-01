@@ -1,6 +1,6 @@
 # Especificación M2: Descarga de fichas (downloader)
 
-**Estado:** borrador, por acordar entre A y B
+**Estado:** acordada entre A y B
 **Responsable:** Integrante B (Kevin Gómez)
 **Revisor:** Integrante A (Francisco Morales)
 **Issue:** #3
