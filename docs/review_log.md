@@ -15,4 +15,4 @@
 - Uso de IA: Claude generó una primera versión del código y las pruebas en base a la especificación.
 - Sugerencias aceptadas o rechazadas: se aceptó pausa de 1 s, timeout de 10 s, máximo 2 reintentos y la opción --limit para probar.
 - Errores detectados: la especificación inicial de la rama permitía 3 reintentos; se reemplazó por la versión con 2.
-- Evidencia de verificación: pytest 32 aprobadas; descarga real de 1000 fichas válidas, 0 fallidas.
+- Evidencia de verificación (pytest, ejecución real, inspección del HTML): pytest 39 aprobadas; 7 pruebas añadidas; verificado crawl_log.csv y sha256 mediante la reanudación (1000 omitidas); descarga con --limit (3 y 6 válidas); observaciones en el PR. IA: Claude ayudó a revisar y generó las pruebas del revisor.
