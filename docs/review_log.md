@@ -11,8 +11,8 @@
 
 ## M2: descargador
 - Responsable: Kevin Gómez. Revisor: Francisco Morales.
-- Issue: #___ · PR: #___ · Commit integrado: ___
+- Issue: #3 · PR: #4 · Commit integrado: (se completa tras el merge)
 - Uso de IA: Claude generó una primera versión del código y las pruebas en base a la especificación.
-- Sugerencias aceptadas o rechazadas: ___
-- Errores detectados: ___
-- Evidencia de verificación (pytest, ejecución real): ___
+- Sugerencias aceptadas o rechazadas: se aceptó pausa de 1 s, timeout de 10 s, máximo 2 reintentos y la opción --limit para probar.
+- Errores detectados: la especificación inicial de la rama permitía 3 reintentos; se reemplazó por la versión con 2.
+- Evidencia de verificación: pytest 32 aprobadas; descarga real de 1000 fichas válidas, 0 fallidas.
