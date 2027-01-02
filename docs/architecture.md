@@ -55,24 +55,25 @@ Fichas fuera de la muestra de 50, de categorías distintas. Catálogo: `data/raw
 | `the-origin-of-species_499/index.html` | Science |
 
 ### Selectores de la ficha
-| Atributo | Selector CSS | Supuesto |
+Implementados en `src/classical_scraper.py`. Las filas de `article.product_page > table` se buscan por el texto de su encabezado `th`, no por posición.
+
+| Atributo | Selector CSS o regla | Supuesto |
 |---|---|---|
-| `title` | `div.product_main h1` | Un solo encabezado principal |
-| `category` | `ul.breadcrumb li:nth-of-type(3) a` | La categoría es el tercer nivel de la ruta de navegación |
+| `title` | `article.product_page div.product_main h1` | Un solo encabezado principal |
+| `category` | tercer `li` de `ul.breadcrumb` | Es el tercer nivel de la ruta de navegación |
 | `description` | `#product_description + p` | El párrafo sigue al bloque del título; falta en 2 fichas |
-| `price` | `table.table-striped tr:nth-of-type(4) td` | Fila `Price (incl. tax)`; se quita el símbolo |
-| `currency` | misma celda que `price` | El símbolo `£` equivale a `GBP` |
-| `rating` | `div.product_main p.star-rating` | El valor está en la clase (`One` a `Five`) |
-| `book_id` (UPC) | `table.table-striped tr:nth-of-type(1) td` | Primera fila de la tabla |
-| `available_stock` | `table.table-striped tr:nth-of-type(6) td` | Formato `In stock (N available)` |
-| `number_of_reviews` | `table.table-striped tr:nth-of-type(7) td` | Número entero |
-| `image_url` | `#product_gallery img` (`src`) | URL relativa; se resuelve contra la URL de la ficha |
+| `price`, `currency` | fila `Price (incl. tax)` | Se separa el símbolo; `£` equivale a `GBP` |
+| `rating` | `article.product_page div.product_main p.star-rating` | El valor está en la clase (`One` a `Five`) |
+| `book_id` (UPC) | fila `UPC` | Se conserva como texto |
+| `available_stock` | fila `Availability` | Formato `In stock (N available)` |
+| `number_of_reviews` | fila `Number of reviews` | Número entero |
+| `image_url` | `#product_gallery img[src]` | Relativa; se resuelve contra `final_url` |
 
 Cada selector devuelve exactamente un elemento en las 1000 fichas, salvo `description` (998).
 
 - **Paginación y enlaces relativos:** `li.next a` apunta a `catalogue/page-2.html` desde la portada; los enlaces se resuelven contra la página actual.
 - **Diferencias entre catálogo y ficha:** el catálogo puede recortar el título visible (`A Light in the ...`; completo en el atributo `title`) y usa una miniatura. UPC, descripción, categoría, unidades disponibles y número de reseñas se toman de la ficha.
 - **HTML recibido y JavaScript:** los diez atributos están en el HTML recibido y coinciden con el DOM del navegador en la ficha comprobada; no se necesita JavaScript.
-- **Ejemplo de fallo probable:** si se agrega o reordena una fila de la tabla, los selectores por posición leerían otro dato. Conviene comprobar el texto del encabezado `th`.
+- **Ejemplo de fallo probable:** si cambia el texto de un `th` o la clase `product_main`, esos campos quedan nulos y los obligatorios se registran en `m3_errors.csv`.
 - **`robots.txt`:** `https://books.toscrape.com/robots.txt` responde 404 Not Found: el sitio no tiene este archivo.
 - **Política de solicitudes:** secuenciales, al menos 1 s entre ellas, timeout de 10 s y máximo 2 reintentos.
