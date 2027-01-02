@@ -1,10 +1,9 @@
 # Especificación M1: Descubrimiento de URLs (crawler)
 
+**Estado:** acordada entre A y B
 **Responsable:** Francisco Morales
-
 **Revisor:** Kevin Gómez
-
-**Issue:** #1
+**Issue:** #2
 
 ## 1. Propósito
 A partir de la URL principal `https://books.toscrape.com/`, recorrer la paginación del catálogo, descubrir las URLs de las fichas individuales y registrarlas en `urls.csv`.

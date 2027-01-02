@@ -3,8 +3,8 @@
 Scraping de [Books to Scrape](https://books.toscrape.com/), extracción (reglas vs. LLM) y evaluación de Recuperación de Información.
 
 ## Integrantes
-- A: _por definir_
-- B: _por definir_
+- A: Francisco Morales
+- B: Kevin Gómez
 
 ## Instalación (Python 3.12)
 ```bash
