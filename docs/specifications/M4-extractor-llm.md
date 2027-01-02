@@ -1,6 +1,6 @@
 # Especificación M4: Extracción mediante LLM
 
-**Estado:** borrador, por acordar entre A y B
+**Estado:** acordada entre A y B
 **Responsable:** Integrante B (Kevin Gómez)
 **Revisor:** Integrante A (Francisco Morales)
 **Issue:** #8
@@ -78,12 +78,12 @@ Implementación: se envía el HTML completo de la ficha. Los prompts están vers
 | M4 → M6 | `books_enriched.jsonl` para el corpus C |
 
 ## 8. Criterios de aceptación
-- [ ] 50 filas en `books_llm.csv`, sin `doc_id` duplicados.
-- [ ] Mismo esquema que M3.
-- [ ] Evidencias verificadas por código y revisadas manualmente.
-- [ ] Inferencias separadas de los datos explícitos.
-- [ ] Modelo, prompt, tokens, latencia y reintentos registrados.
-- [ ] Las pruebas corren sin API ni modelo.
+- [x] 50 filas en `books_llm.csv`, sin `doc_id` duplicados.
+- [x] Mismo esquema que M3.
+- [ ] Evidencias verificadas por código y revisadas manualmente. *(Parcial: verificadas por código; a mano, solo los campos nulos. El resto se contrastó con el gold con ayuda de Claude.)*
+- [x] Inferencias separadas de los datos explícitos.
+- [x] Modelo, prompt, tokens, latencia y reintentos registrados.
+- [x] Las pruebas corren sin API ni modelo.
 
 ## 9. Casos de prueba previstos (con respuestas simuladas)
 | Caso | Resultado esperado |

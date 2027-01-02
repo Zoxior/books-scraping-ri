@@ -85,3 +85,4 @@ Entradas: `sample_50.csv`, `urls.csv`, `crawl_log.csv` y los HTML. Salidas: `boo
 - Extracción y enriquecimiento en llamadas separadas; la evidencia se comprueba por código.
 - Reanudación: se reutiliza una ficha si no cambian el HTML, el modelo ni los prompts.
 - Limitación: el prompt `m4-v1.0` a `m4-v1.3` y el verificador se ajustaron con 3 fichas que pertenecen a la muestra de 50 (ver `review_log.md`).
+- Limitación conocida para M5: el verificador (`_evidence_in_html`) busca en todo el HTML y acepta evidencias de `rating` de otros libros de la página (6 de los 10 falsos `ok`). No se corrige para no invalidar la corrida congelada de 50 fichas.
