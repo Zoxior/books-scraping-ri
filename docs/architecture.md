@@ -77,3 +77,11 @@ Cada selector devuelve exactamente un elemento en las 1000 fichas, salvo `descri
 - **Ejemplo de fallo probable:** si cambia el texto de un `th` o la clase `product_main`, esos campos quedan nulos y los obligatorios se registran en `m3_errors.csv`.
 - **`robots.txt`:** `https://books.toscrape.com/robots.txt` responde 404 Not Found: el sitio no tiene este archivo.
 - **Política de solicitudes:** secuenciales, al menos 1 s entre ellas, timeout de 10 s y máximo 2 reintentos.
+
+## M4: extractor LLM
+Entradas: `sample_50.csv`, `urls.csv`, `crawl_log.csv` y los HTML. Salidas: `books_llm.csv`, `llm_evidence.jsonl`, `books_enriched.jsonl` y `llm_log.jsonl`.
+
+- API compatible con OpenAI (`/chat/completions`); por defecto Ollama local. Temperatura 0.
+- Extracción y enriquecimiento en llamadas separadas; la evidencia se comprueba por código.
+- Reanudación: se reutiliza una ficha si no cambian el HTML, el modelo ni los prompts.
+- El prompt se desarrolla con `data/processed/llm_pilot/pilot_ids.csv`, fichas fuera de la muestra.
