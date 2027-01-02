@@ -58,7 +58,7 @@ Un resultado se reutiliza solo si no cambiaron el HTML, el modelo ni la versión
 
 Se comprueba que el HTML enviado no se trunque por el límite de contexto del modelo. Si se reduce el HTML antes de enviarlo, se documenta y se aplica igual a todas las fichas.
 
-Implementación: se envía el `<body>` sin `script`, `style`, `noscript`, `template`, `header`, `footer` ni `aside`, sin depender de clases del sitio. Si el tamaño estimado supera `LLM_CONTEXT`, la ficha no se envía y se registra. Los prompts están en `prompts/`. La evidencia de `description` es un fragmento inicial; además se exige que la descripción completa aparezca literalmente en el HTML.
+Implementación: se envía el HTML completo de la ficha. Los prompts están versionados en `src/llm_scraper.py`. La evidencia de `description` son las primeras 1 o 2 frases; además se exige que la descripción completa coincida con el texto de un elemento del HTML.
 
 ## 6. Errores
 | Caso | Comportamiento |

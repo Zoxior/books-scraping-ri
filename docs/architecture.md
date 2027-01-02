@@ -84,4 +84,4 @@ Entradas: `sample_50.csv`, `urls.csv`, `crawl_log.csv` y los HTML. Salidas: `boo
 - API compatible con OpenAI (`/chat/completions`); por defecto Ollama local. Temperatura 0.
 - Extracción y enriquecimiento en llamadas separadas; la evidencia se comprueba por código.
 - Reanudación: se reutiliza una ficha si no cambian el HTML, el modelo ni los prompts.
-- El prompt se desarrolla con `data/processed/llm_pilot/pilot_ids.csv`, fichas fuera de la muestra.
+- Limitación: el prompt `m4-v1.0` a `m4-v1.3` y el verificador se ajustaron con 3 fichas que pertenecen a la muestra de 50 (ver `review_log.md`).
