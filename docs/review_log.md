@@ -29,7 +29,7 @@
 
 ## M4: extractor LLM
 - Responsable: Kevin Gómez (rama `feature/llm-scraper`). Revisor: Francisco Morales.
-- Issue: #___ · PR: #___ · Commit integrado: (se completa tras el merge)
+- Issue: #8 · PR: #9 · Commit integrado: (se completa tras el merge)
 - Uso de IA: Antigravity (Gemini) generó la implementación de `src/llm_scraper.py`, las pruebas con mocks en `tests/test_llm_scraper.py` y los ajustes del prompt/verificador en base a la especificación, el Issue y el notebook. Modelo de extracción ejecutado localmente con Ollama (`qwen2.5:7b-instruct`, `LLM_BASE_URL=http://localhost:11434/v1`, `LLM_CONTEXT=16384`, `temperature=0`, sin `repeat_penalty`).
 - Versión previa: Claude generó una primera versión del extractor y su documentación; el código y las pruebas se reemplazaron por los descritos arriba, y de ella quedan la especificación y la sección de arquitectura, actualizadas.
 - Prompt principal: "Actúa como desarrollador Python senior en un flujo Spec-Driven Development y GitHub Flow. Continuando con la parte de programacion del módulo 4. Continua con la codificación de esta fase a partir de el issue, especificaciones y notebook adjuntados. Devuelveme los archivos codificados y instrucciones para su ejecucion. verifica el modo de programacion y lo que quedo anteriormente hecho para que no haya incompatibilidad con lo nuevo.".
