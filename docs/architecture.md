@@ -27,6 +27,17 @@ Entrada: `data/processed/urls.csv`. Salidas: `data/raw/books/{doc_id}.html` (byt
 - Coordinación: Kevin Gómez ejecutó la descarga completa desde un solo equipo (31/12/2026, de 23:13 a 23:34 UTC). Los HTML y `crawl_log.csv` se versionan para no repetir solicitudes; la revisión solo hizo descargas cortas con `--limit`.
 - Reanudación: omite las fichas cuyo último registro es `ok` y conservan el mismo `sha256`.
 
+## M3: extractor clásico
+Entradas: `data/processed/urls.csv`, `data/processed/crawl_log.csv` y `data/raw/books/{doc_id}.html`. Salidas: `books_classical.csv`, `m3_log.csv`, `m3_errors.csv` y `m3_report.json` en `data/processed/`.
+ 
+- Determinista y sin acceso a Internet: solo procesa las fichas cuyo último estado es `ok`, en el orden de `urls.csv`.
+- Cada atributo se extrae por separado; los selectores se detallan en "Selectores de la ficha".
+- Texto en Unicode NFC con espacios colapsados; la descripción se conserva completa.
+- Dato ausente: campo vacío. Los obligatorios ausentes y los valores inválidos se registran en `m3_errors.csv`.
+- `image_url` se resuelve contra `final_url` sin descargar la imagen.
+- Los UPC duplicados se reportan sin eliminar filas.
+- `html_dir`, `out_dir` e `ids_file` son configurables para las pruebas de robustez (M5).
+
 ## Exploración del sitio (A y B)
 **Fecha:** 2027-01-01
 

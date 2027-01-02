@@ -39,3 +39,11 @@
 | `image_url` | texto (URL) | Sí | URL absoluta de la portada |
 | `source_url` | texto (URL) | No | URL del manifiesto |
 | `scraped_at` | fecha UTC ISO 8601 | No | Momento de la extracción |
+
+## `data/processed/m3_log.csv` y `m3_errors.csv` (M3)
+| Campo | Tipo | Nulo permitido | Descripción |
+|---|---|---|---|
+| `doc_id` | texto | No | Ficha procesada |
+| `latency_ms` (`m3_log.csv`) | decimal ≥ 0 | No | Lectura, extracción y validación |
+| `field` (`m3_errors.csv`) | texto | No | Campo afectado |
+| `error` (`m3_errors.csv`) | texto | No | Mensaje |

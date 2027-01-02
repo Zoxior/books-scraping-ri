@@ -18,3 +18,12 @@
 - Errores detectados: la especificación inicial de la rama permitía 3 reintentos; se reemplazó por la versión con 2.
 - Evidencia de verificación: pytest 32 aprobadas; descarga real de 1000 fichas válidas, 0 fallidas.
 - Evidencia de verificación: pytest 39 aprobadas; 7 pruebas añadidas; verificado crawl_log.csv y sha256 mediante la reanudación (1000 omitidas); descarga con --limit (3 y 6 válidas); observaciones en el PR. IA: Claude ayudó a revisar y generó las pruebas del revisor.
+
+## M3: extractor clásico
+- Responsable: Francisco Morales. Revisor: Kevin Gómez.
+- Issue: #6 · PR: #7 · Commit integrado: (se completa tras el merge)
+- Uso de IA: Claude generó una primera versión del código, las pruebas y la documentación en base a la especificación.
+- Prompt principal: "Continuando con la parte de programacion del módulo 3. Continua con la codificación de esta fase a partir de el issue, especificaciones y notebook adjuntados. Verifica que no haya problemas de compatibilidad con la parte del modulo anterior desarrollada por mi compañero y realiza las pruebas indicadas en las especificaciones. Devuelveme los archivos codificados y instrucciones para su ejecucion".
+- Sugerencias aceptadas o rechazadas: se aceptó limitar los selectores a la ficha principal, buscar las filas de la tabla por su encabezado `th` y usar `tests/fixtures/ficha.html` como archivo aparte (se evaluó integrarlo en el archivo de pruebas). Se rechazó seleccionar las filas por posición (`tr:nth-of-type`).
+- Errores detectados: una moneda no reconocida se registraba como "campo obligatorio no encontrado"; se corrigió y se añadió su prueba. `architecture.md` describía selectores por posición distintos a los del código y no tenía sección del M3; se actualizaron los selectores, la sección M3 y el diccionario de datos (`m3_log.csv`, `m3_errors.csv`).
+- Evidencia de verificación (pytest, ejecución real, inspección del HTML): pytest 49 aprobadas; ejecución sobre 1000 fichas (998 completas, 2 sin descripción, 0 errores, 0 UPC duplicados); comparadas 4 fichas en el navegador, sin diferencias.
