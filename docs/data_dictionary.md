@@ -47,3 +47,44 @@
 | `latency_ms` (`m3_log.csv`) | decimal ≥ 0 | No | Lectura, extracción y validación |
 | `field` (`m3_errors.csv`) | texto | No | Campo afectado |
 | `error` (`m3_errors.csv`) | texto | No | Mensaje |
+
+## `data/processed/llm_evidence.jsonl` (M4; un objeto por ficha)
+| Campo | Tipo | Nulo permitido | Descripción |
+|---|---|---|---|
+| `doc_id` | texto | No | Ficha procesada |
+| `html_sha256` | texto | No | Hash del HTML usado |
+| `model`, `prompt_version` | texto | No | Modelo y versión del prompt |
+| `fields` | objeto | No | Una entrada por cada uno de los diez atributos |
+| `fields.*.value` | según el atributo | Sí | Valor extraído |
+| `fields.*.evidence` | texto | Sí | Fragmento citado del HTML |
+| `fields.*.status` | texto | No | `ok`, `null`, `unsupported` o `invalid` |
+| `fields.*.error` | texto | Sí | Motivo del estado |
+| `errors` | lista de objetos (`field`, `error`) | No | Errores de la ficha; puede estar vacía |
+
+## `data/processed/books_enriched.jsonl` (M4; un objeto por ficha)
+| Campo | Tipo | Nulo permitido | Descripción |
+|---|---|---|---|
+| `doc_id`, `html_sha256`, `model`, `prompt_version` | texto | No | Igual que en `llm_evidence.jsonl` |
+| `attributes` | objeto | No | `main_topic`, `secondary_topics`, `keywords`, `target_audience` |
+| `attributes.*.value` | texto (`main_topic`, `target_audience`) o lista de textos | Sí | Valor inferido |
+| `attributes.*.evidence` | texto | Sí | Fragmento del título o la descripción |
+| `attributes.*.status` | texto | No | `ok`, `null`, `unsupported` o `invalid` |
+| `attributes.*.error` | texto | Sí | Motivo del estado |
+
+## `data/processed/llm_log.jsonl` (M4; un objeto por ficha y tarea)
+| Campo | Tipo | Nulo permitido | Descripción |
+|---|---|---|---|
+| `doc_id` | texto | No | Ficha procesada |
+| `tarea` | texto | No | `extraccion` o `enriquecimiento` |
+| `model`, `model_version` | texto | No | Modelo solicitado y devuelto |
+| `config` | objeto | No | `base_url`, `temperature`, `context_limit`, `timeout_s`, `max_retries` |
+| `prompt_version`, `html_sha256` | texto | No | Versión del prompt y hash del HTML |
+| `prompt_tokens`, `completion_tokens`, `total_tokens` | entero ≥ 0 | Sí | Tokens usados |
+| `latency_ms` | decimal ≥ 0 | No | Duración, con validación y reintentos |
+| `retries` | entero ≥ 0 | No | Reintentos |
+| `cost` | decimal ≥ 0 | Sí | Nulo si no hay tarifas (modelo local) |
+| `hardware` | texto | Sí | Equipo usado |
+| `truncated` | booleano | No | Si la respuesta o el contexto se truncaron |
+| `status` | texto | No | `ok`, `error` o `skipped_no_text` |
+| `error` | texto | Sí | Mensaje de error |
+| `timestamp` | texto (ISO 8601, UTC) | No | Momento del registro |
