@@ -3,7 +3,7 @@
 **Estado:** borrador, por acordar entre A y B
 **Responsable:** Integrante B (Kevin Gómez)
 **Revisor:** Integrante A (Francisco Morales)
-**Issue:** #___
+**Issue:** #8
 
 ## 1. Propósito
 Extraer con un LLM los atributos de las 50 fichas de la muestra, validar las evidencias y generar el enriquecimiento semántico. No descarga páginas (M2) ni usa la salida de M3 ni el gold standard.
