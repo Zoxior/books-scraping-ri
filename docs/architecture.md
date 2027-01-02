@@ -26,3 +26,42 @@ Entrada: `data/processed/urls.csv`. Salidas: `data/raw/books/{doc_id}.html` (byt
 - Bloqueos: se detiene ante 403, 429 persistente o `Retry-After` mayor a 300 s. En la descarga completa no hubo ninguno (1000 de 1000 con estado `ok`).
 - Coordinación: Kevin Gómez ejecutó la descarga completa desde un solo equipo (31/12/2026, de 23:13 a 23:34 UTC). Los HTML y `crawl_log.csv` se versionan para no repetir solicitudes; la revisión solo hizo descargas cortas con `--limit`.
 - Reanudación: omite las fichas cuyo último registro es `ok` y conservan el mismo `sha256`.
+
+## Exploración del sitio (A y B)
+**Fecha:** 2027-01-01
+
+**Método y uso de IA:** Claude analizó el HTML guardado y probó los selectores en las 1000 fichas. Kevin Gómez los comprobó en el navegador con la ficha `thinking-fast-and-slow_289`.
+
+### Páginas inspeccionadas
+Fichas fuera de la muestra de 50, de categorías distintas. Catálogo: `data/raw/catalogue/page_0001.html`.
+
+| Ficha (bajo `https://books.toscrape.com/catalogue/`) | Categoría |
+|---|---|
+| `full-moon-over-noahs-ark-an-odyssey-to-mount-ararat-and-beyond_811/index.html` | Travel |
+| `les-fleurs-du-mal_530/index.html` | Poetry |
+| `the-silkworm-cormoran-strike-2_280/index.html` | Mystery |
+| `sapiens-a-brief-history-of-humankind_996/index.html` | History |
+| `the-origin-of-species_499/index.html` | Science |
+
+### Selectores de la ficha
+| Atributo | Selector CSS | Supuesto |
+|---|---|---|
+| `title` | `div.product_main h1` | Un solo encabezado principal |
+| `category` | `ul.breadcrumb li:nth-of-type(3) a` | La categoría es el tercer nivel de la ruta de navegación |
+| `description` | `#product_description + p` | El párrafo sigue al bloque del título; falta en 2 fichas |
+| `price` | `table.table-striped tr:nth-of-type(4) td` | Fila `Price (incl. tax)`; se quita el símbolo |
+| `currency` | misma celda que `price` | El símbolo `£` equivale a `GBP` |
+| `rating` | `div.product_main p.star-rating` | El valor está en la clase (`One` a `Five`) |
+| `book_id` (UPC) | `table.table-striped tr:nth-of-type(1) td` | Primera fila de la tabla |
+| `available_stock` | `table.table-striped tr:nth-of-type(6) td` | Formato `In stock (N available)` |
+| `number_of_reviews` | `table.table-striped tr:nth-of-type(7) td` | Número entero |
+| `image_url` | `#product_gallery img` (`src`) | URL relativa; se resuelve contra la URL de la ficha |
+
+Cada selector devuelve exactamente un elemento en las 1000 fichas, salvo `description` (998).
+
+- **Paginación y enlaces relativos:** `li.next a` apunta a `catalogue/page-2.html` desde la portada; los enlaces se resuelven contra la página actual.
+- **Diferencias entre catálogo y ficha:** el catálogo puede recortar el título visible (`A Light in the ...`; completo en el atributo `title`) y usa una miniatura. UPC, descripción, categoría, unidades disponibles y número de reseñas se toman de la ficha.
+- **HTML recibido y JavaScript:** los diez atributos están en el HTML recibido y coinciden con el DOM del navegador en la ficha comprobada; no se necesita JavaScript.
+- **Ejemplo de fallo probable:** si se agrega o reordena una fila de la tabla, los selectores por posición leerían otro dato. Conviene comprobar el texto del encabezado `th`.
+- **`robots.txt`:** `https://books.toscrape.com/robots.txt` responde 404 Not Found: el sitio no tiene este archivo.
+- **Política de solicitudes:** secuenciales, al menos 1 s entre ellas, timeout de 10 s y máximo 2 reintentos.
