@@ -1,0 +1,22 @@
+{
+  "processed": 1000,
+  "complete_rows": 998,
+  "partial_rows": 2,
+  "null_counts": {
+    "doc_id": 0,
+    "book_id": 0,
+    "title": 0,
+    "category": 0,
+    "description": 2,
+    "price": 0,
+    "currency": 0,
+    "rating": 0,
+    "available_stock": 0,
+    "number_of_reviews": 0,
+    "image_url": 0,
+    "source_url": 0,
+    "scraped_at": 0
+  },
+  "errors": 0,
+  "duplicate_upcs": {}
+}
